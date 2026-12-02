@@ -10,6 +10,8 @@ Usage:
     python3 scripts/rosetta_score.py plan model.pdb --json
 """
 
+from __future__ import annotations
+
 import argparse
 import importlib.util
 import json

@@ -5,7 +5,7 @@
 # Proteus
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 [![CI](https://github.com/jvogan/proteus/actions/workflows/ci.yml/badge.svg)](https://github.com/jvogan/proteus/actions/workflows/ci.yml)
 
 **Structural biology automation for AI coding agents.**
@@ -146,7 +146,7 @@ python3 scripts/pocket_report.py tests/fixtures/tiny.pdb --json
 python3 scripts/proteus.py qc tests/fixtures/tiny.pdb --json
 ```
 
-These commands require only Python 3.10+. Install PyMOL or ChimeraX later when
+These commands require only Python 3.9+. Install PyMOL or ChimeraX later when
 you want rendering, SASA, hydrogen bonds, structure alignment, or live molecular
 visualization.
 
@@ -175,7 +175,7 @@ Proteus degrades gracefully — `pdb_info.py` and AlphaFold metadata fetches wor
 | **AlphaFold DB** | Public prediction database | No install — uses the [EBI REST API](https://alphafold.ebi.ac.uk) |
 | **PyRosetta** | Scoring, energy minimization, protein design | `pip install pyrosetta-installer` (academic license required) |
 
-Python 3.10+ is required. All helper scripts use only the standard library.
+Python 3.9+ is required. All helper scripts use only the standard library.
 
 ## Quick examples
 

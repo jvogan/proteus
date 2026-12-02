@@ -6,6 +6,8 @@ and writes a run directory containing plan.json, commands.md, and
 candidates.jsonl. It intentionally does not execute heavyweight modeling tools.
 """
 
+from __future__ import annotations
+
 import argparse
 import importlib.util
 import json

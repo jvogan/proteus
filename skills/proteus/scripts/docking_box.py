@@ -11,6 +11,8 @@ Usage:
     python3 docking_box.py complex.pdb --ligand ATP,FAD --padding 6 --config-out box.txt
 """
 
+from __future__ import annotations
+
 import argparse
 import importlib.util
 import json

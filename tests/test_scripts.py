@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import ast
+import io
 import json
 import struct
 import subprocess
@@ -38,6 +39,35 @@ def run_script(*args):
 
 
 class ScriptTests(unittest.TestCase):
+    def test_fetch_pdb_cli_downloads_coordinates(self):
+        coordinates = (ROOT / "tests" / "fixtures" / "tiny.pdb").read_bytes()
+        responses = [io.BytesIO(b'{"struct":{"title":"Example"}}'), io.BytesIO(coordinates)]
+        with tempfile.TemporaryDirectory() as tmp:
+            args = ["fetch_pdb.py", "4hhb", "--format", "pdb", "--outdir", tmp, "--json"]
+            with patch.object(sys, "argv", args), \
+                    patch("urllib.request.urlopen", side_effect=responses), \
+                    patch.object(sys, "stdout", new_callable=io.StringIO) as stdout, \
+                    patch.object(sys, "stderr", new_callable=io.StringIO):
+                fetch_pdb.main()
+            result = json.loads(stdout.getvalue())["data"]
+            self.assertEqual(result["metadata"]["pdb_id"], "4HHB")
+            self.assertEqual((Path(tmp) / "4HHB.pdb").read_bytes(), coordinates)
+
+    def test_uniprot_lookup_by_accession(self):
+        query = uniprot_lookup.build_query("p69905", "9606", True, False)
+        self.assertEqual(query, "(accession:P69905) AND organism_id:9606 AND reviewed:true")
+        response = io.BytesIO(b'{"results":[{"primaryAccession":"P69905"}]}')
+        with patch("urllib.request.urlopen", return_value=response):
+            results = uniprot_lookup.search_uniprot(query, 1)
+        self.assertEqual([entry["accession"] for entry in results], ["P69905"])
+
+    def test_installed_skill_doctor_checks_runtime_helpers(self):
+        proc = run_script("skills/proteus/scripts/proteus_doctor.py", "--json")
+        report = json.loads(proc.stdout)["data"]
+        self.assertTrue(report["python"]["ok"])
+        self.assertTrue(report["scripts"]["chimerax_agent.py"]["ok"])
+        self.assertEqual({name: check for name, check in report["scripts"].items() if not check["ok"]}, {})
+
     def test_structure_info_pdb_json(self):
         proc = run_script("scripts/structure_info.py", "tests/fixtures/tiny.pdb", "--json")
         data = json.loads(proc.stdout)

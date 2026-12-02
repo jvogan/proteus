@@ -6,6 +6,8 @@ Usage:
     python3 scripts/model_quality.py usalign reference.pdb mobile.pdb --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

@@ -11,6 +11,8 @@ Usage:
     python3 interaction_report.py 1HSG --ligand MK1 --json
 """
 
+from __future__ import annotations
+
 import argparse
 import importlib.util
 import json

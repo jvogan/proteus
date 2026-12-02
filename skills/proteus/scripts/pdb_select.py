@@ -11,6 +11,8 @@ Examples:
   python3 pdb_select.py --live --query "KRAS G12C sotorasib" --uniprot P01116 --rows 20 --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import math

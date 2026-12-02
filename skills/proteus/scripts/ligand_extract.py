@@ -11,6 +11,8 @@ Usage:
     python3 ligand_extract.py complex.pdb --download-ccd both --outdir ligands --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

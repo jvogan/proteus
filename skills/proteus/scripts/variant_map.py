@@ -12,6 +12,8 @@ Usage:
     python3 variant_map.py R175H --uniprot P04637 --structure AF-P04637-F1.cif --chain A --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

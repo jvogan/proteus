@@ -11,6 +11,8 @@ Usage:
     python structure_info.py AF-P04637-F1.cif --alphafold
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import os

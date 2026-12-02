@@ -7,7 +7,7 @@ Outputs (`.pdb`, `.png`, `.mp4`) are git-ignored, so running these from the repo
 root never dirties the repository. Every command here is a real code path in the
 helper scripts, so this doubles as a set of living examples.
 
-> Requires Python 3.10+. Rendering entries need PyMOL (or ChimeraX for the GPU
+> Requires Python 3.9+. Rendering entries need PyMOL (or ChimeraX for the GPU
 > path); analysis entries are stdlib-only. Run `python3 scripts/proteus_doctor.py`
 > to see what's available on your machine. Turntable movies additionally need
 > `ffmpeg`.

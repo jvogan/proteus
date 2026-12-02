@@ -12,6 +12,8 @@ Usage:
     python fetch_pdb.py 4HHB --metadata --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

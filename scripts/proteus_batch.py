@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Run Proteus helper scripts from a small JSON manifest."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

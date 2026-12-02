@@ -24,6 +24,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+MIN_PYTHON = (3, 9)
 NETWORK_ENDPOINTS = {
     "rcsb": "https://data.rcsb.org/rest/v1/core/entry/4HHB",
     "uniprot": "https://rest.uniprot.org/uniprotkb/search?query=accession:P04637&format=json&size=1",
@@ -95,7 +96,7 @@ def _python_version() -> dict:
     return {
         "executable": _display_path(sys.executable),
         "version": platform.python_version(),
-        "ok": sys.version_info >= (3, 10),
+        "ok": sys.version_info >= MIN_PYTHON,
     }
 
 
@@ -163,11 +164,14 @@ def _script_smoke() -> dict:
         "electrostatics_workflow.py",
         "pocket_tunnel.py",
         "chemical_site.py",
-        "sync_skill_package.py",
     ]
-    if sys.version_info < (3, 10):
+    # The package sync tool ships only in a source checkout.
+    if (ROOT / "scripts" / "sync_skill_package.py").is_file():
+        scripts.append("sync_skill_package.py")
+    if sys.version_info < MIN_PYTHON:
+        minimum = ".".join(map(str, MIN_PYTHON))
         return {
-            script: {"ok": False, "error": "skipped: Python 3.10+ required for helper scripts"}
+            script: {"ok": False, "error": f"skipped: Python {minimum}+ required for helper scripts"}
             for script in scripts
         }
     results = {}

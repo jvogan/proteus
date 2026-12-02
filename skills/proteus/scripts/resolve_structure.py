@@ -13,6 +13,8 @@ Usage:
     python3 resolve_structure.py P04637 --source alphafold --no-download --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

@@ -10,6 +10,8 @@ Usage:
     python uniprot_lookup.py ubiquitin --all-organisms --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

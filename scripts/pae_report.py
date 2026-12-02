@@ -6,6 +6,8 @@ Usage:
     python3 pae_report.py pae.json --flex-threshold 15
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import sys

@@ -11,6 +11,8 @@ Usage:
     python assembly_report.py 1HSG --assembly 1 --download
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

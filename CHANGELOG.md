@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added Python 3.9 support for the Proteus helpers and installable skill.
+  Thanks to @wlugmayr for reporting the issue on RHEL 9 and AlmaLinux 9.
+
 - Added a unified `proteus.py` interface for coordinate QC, declarative
   PyMOL/ChimeraX figures, state and interface comparisons, residue stories,
   annotation overlays, distance restraints, assemblies, cryo-EM review,

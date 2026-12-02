@@ -14,6 +14,8 @@ Usage:
     python3 interface_report.py 1BRS --chains A,D --cutoff 4.5 --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import math

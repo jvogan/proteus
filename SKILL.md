@@ -42,7 +42,7 @@ Prefer the included helper workflows over improvised command strings.
 
 ## Start Here
 
-Run scripts from the skill or repository root with Python 3.10+.
+Run scripts from the skill or repository root with Python 3.9+.
 
 ```bash
 python3 scripts/proteus.py --help

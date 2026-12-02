@@ -11,6 +11,8 @@ Usage:
     python3 dock_prep.py --receptor receptor.pdb --ligand ligand.sdf --outdir prep-plan
 """
 
+from __future__ import annotations
+
 import argparse
 import importlib.util
 import json

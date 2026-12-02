@@ -11,6 +11,8 @@ Examples:
     python sifts_map.py uniprot P04637 --limit 20
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re

@@ -9,6 +9,8 @@ Usage:
     python3 pocket_report.py complex.cif --radius 4.5 --json
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import math

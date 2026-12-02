@@ -21,6 +21,8 @@ matching PDB IDs, with title / resolution / method / bound-ligand codes when
 ``--details`` is given.
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import sys

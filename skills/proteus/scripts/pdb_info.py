@@ -10,6 +10,8 @@ Usage:
     python pdb_info.py --help
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import os
